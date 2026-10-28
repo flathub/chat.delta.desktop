@@ -36,7 +36,7 @@ if (!targetPkgPath || !lockfilePath || linkTargets.length === 0) {
 // pnpm store, so look it up there.
 const workspaceRoot = dirname(resolve(lockfilePath));
 const rootRequire = createRequire(join(workspaceRoot, "package.json"));
-const { parse } = rootRequire("yaml");
+const { parseAllDocuments } = rootRequire("yaml");
 
 /** createRequire anchored at a package in the pnpm store @param {string} name */
 function storeRequire(name) {
@@ -52,7 +52,15 @@ const semver = existsSync(join(workspaceRoot, "node_modules/semver"))
   ? rootRequire("semver")
   : storeRequire("semver")("semver");
 
-const lockfile = parse(readFileSync(lockfilePath, "utf8"));
+const docs = parseAllDocuments(readFileSync(lockfilePath, "utf8"))
+for (const doc of docs) {
+  if (doc.errors.length > 0) {
+    throw new Error('could not parse the pnpm-lock.yaml', {
+      cause: doc.errors,
+    })
+  }
+}
+const lockfile = docs[docs.length - 1].toJS()
 
 /** all concrete versions the lockfile knows for a package name
  * @param {string} name */
