@@ -4,8 +4,8 @@ set -o pipefail
 
 # must be tags for now
 # (if you want to use sth else, you need to read this script and modify it accordingly)
-CORE_CHECKOUT=v2.69.0
-DESKTOP_CHECKOUT=38f5103159f5519b09c9d55836685ecfaf5bfa5b
+CORE_CHECKOUT=v2.73.0
+DESKTOP_CHECKOUT=v2.73.1
 
 # this script needs:
 # environment:
