@@ -31,14 +31,17 @@ else
 fi
 
 echo "[container setup: python venv + flatpak-node-generator]"
-# pipx installs into $HOME/.local (inside the /work volume)
-export PATH="$HOME/.local/bin:$PATH"
+# the generator goes into ../.venv (inside the /work volume), which generate.sh
+# activates itself - so it is also on PATH for a manual generate.sh run in the
+# `generate_in_docker.sh bash` shell
 if [ ! -d ../.venv ]; then
     python3 -m venv ../.venv
 fi
 source ../.venv/bin/activate
-pip install --quiet --upgrade aiohttp toml tomlkit pipx
-# --force reinstalls from the freshly updated checkout
-pipx install --force ../flatpak-builder-tools/node
+pip install --quiet --upgrade aiohttp toml tomlkit
+# --force-reinstall: the version number does not change between upstream
+# commits, so a plain --upgrade would keep the old build of the updated checkout
+pip install --quiet --force-reinstall --no-deps ../flatpak-builder-tools/node
+pip install --quiet ../flatpak-builder-tools/node
 
 bash generate.sh

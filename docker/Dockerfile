@@ -19,7 +19,7 @@ RUN npm i -g pnpm
 # /work becomes a named volume holding the sibling checkouts (deltachat-desktop,
 # deltachat-core-rust, flatpak-builder-tools, .venv) between runs. The container
 # runs as the host user, so it has to be writable for everyone; /work/home is
-# the container HOME (pnpm cache, pipx installs).
+# the container HOME (pnpm and pip caches).
 RUN mkdir -p /work/home && chmod 777 /work /work/home
 
 WORKDIR /work/flatpak-desktop
