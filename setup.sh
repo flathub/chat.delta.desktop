@@ -12,5 +12,7 @@ source .venv/bin/activate
 pip install aiohttp toml tomlkit
 
 git clone https://github.com/flatpak/flatpak-builder-tools/ --depth 1
-pip install pipx
-pipx install flatpak-builder-tools/node
+# install into the venv (generate.sh activates it) instead of via pipx: the
+# codespace image points pipx at the shared /usr/local/py-utils, which pipx
+# refuses to install into
+pip install ./flatpak-builder-tools/node

@@ -226,20 +226,17 @@ the sibling repos and install the tooling.
 <details>
 <summary>manual setup (instead of setup.sh)</summary>
 
-install the `flatpak-node-generator` tool with `pipx`:
-```sh
-git clone https://github.com/flatpak/flatpak-builder-tools.git
-pip install pipx
-pipx install flatpak-builder-tools/node
-```
-
 install nodejs >= 22 (e.g. via `fnm` or `nvm`)
 
-create a python virtual env, activate it, then install the generator's python deps:
-```
+next to this repo, create a python virtual env, activate it, then install the
+generator's python deps and the `flatpak-node-generator` tool into it
+(`generate.sh` activates `../.venv` itself):
+```sh
+git clone https://github.com/flatpak/flatpak-builder-tools.git
 python -m venv .venv
 source .venv/bin/activate
 pip install aiohttp toml tomlkit
+pip install ./flatpak-builder-tools/node
 ```
 </details>
 
